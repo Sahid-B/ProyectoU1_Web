@@ -1,0 +1,25 @@
+@model IEnumerable<SakilaApp.Models.Elemento>
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm border">
+    <div class="container-fluid py-2 text-center">
+        <h1 class="display-5 fw-bold text-primary mb-3">Bienvenido a Sakila</h1>
+        <p class="col-md-8 mx-auto fs-5 text-muted">
+            Explora nuestra colección para encontrar tus películas favoritas, descubrir nuevos actores y gestionar nuestro inventario.
+        </p>
+    </div>
+</div>
+
+<h2 class="mb-4 text-secondary border-bottom pb-2">Últimos Elementos</h2>
+
+<div class="row g-4 mt-1">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <partial name="_ItemCard" model="item" />
+        </div>
+    }
+</div>

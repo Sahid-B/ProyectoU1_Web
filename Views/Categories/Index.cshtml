@@ -1,0 +1,62 @@
+@model IEnumerable<SakilaApp.Models.Category>
+
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+<h1>Categorías</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary mb-3">Crear Nuevo</a>
+</p>
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Última Actualización</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CategoryId</td>
+                <td>@item.Name</td>
+                <td>@item.LastUpdate</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-warning btn-sm">Editar</a>
+                    <a asp-action="Details" asp-route-id="@item.CategoryId" class="btn btn-info btn-sm">Detalles</a>
+                    <form asp-action="Delete" asp-route-id="@item.CategoryId" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Está seguro de inactivar este registro?');">Inactivar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+        @if (ViewBag.CurrentPage > 1)
+        {
+            <li class="page-item"><a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.CurrentPage - 1)">Anterior</a></li>
+        }
+        else
+        {
+            <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+        }
+        
+        <li class="page-item active"><a class="page-link" href="#">Página @ViewBag.CurrentPage de @ViewBag.TotalPages</a></li>
+
+        @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+        {
+            <li class="page-item"><a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.CurrentPage + 1)">Siguiente</a></li>
+        }
+        else
+        {
+            <li class="page-item disabled"><a class="page-link" href="#">Siguiente</a></li>
+        }
+    </ul>
+</nav>

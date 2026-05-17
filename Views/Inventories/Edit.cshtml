@@ -1,0 +1,16 @@
+@model SakilaApp.Models.Inventory
+<div class="card shadow-sm mt-4 p-4">
+    <h2>Editar Inventory</h2><hr />
+    <form asp-action="Edit" class="mt-4">
+        <input type="hidden" asp-for="InventoryId" />
+        @foreach (var prop in typeof(SakilaApp.Models.Inventory).GetProperties()) {
+            if (prop.Name != "InventoryId" && prop.Name != "IsDeleted" && prop.Name != "LastUpdate" && (prop.PropertyType.IsPrimitive || prop.PropertyType == typeof(string) || prop.PropertyType == typeof(decimal) || prop.PropertyType == typeof(DateTime))) {
+                <div class="mb-3">
+                    <label class="form-label">@prop.Name</label>
+                    @Html.Editor(prop.Name, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            }
+        }
+        <div class="mt-4"><button type="submit" class="btn btn-primary">Actualizar</button><a asp-action="Index" class="btn btn-secondary">Cancelar</a></div>
+    </form>
+</div>

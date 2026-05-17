@@ -1,0 +1,16 @@
+@model SakilaApp.Models.Store
+<div class="card shadow-sm mt-4 p-4 border-danger">
+    <h2 class="text-danger">¿Está seguro que desea eliminar este Store?</h2><hr />
+    <div class="row mt-4">
+        @foreach (var prop in typeof(SakilaApp.Models.Store).GetProperties()) {
+            if (prop.PropertyType.IsPrimitive || prop.PropertyType == typeof(string) || prop.PropertyType == typeof(decimal) || prop.PropertyType == typeof(DateTime) || prop.PropertyType == typeof(bool)) {
+                <div class="col-md-6 mb-3"><strong>@prop.Name:</strong> <span>@prop.GetValue(Model)</span></div>
+            }
+        }
+    </div>
+    <form asp-action="Delete" class="mt-4">
+        <input type="hidden" asp-for="StoreId" />
+        <button type="submit" class="btn btn-danger">Sí, Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

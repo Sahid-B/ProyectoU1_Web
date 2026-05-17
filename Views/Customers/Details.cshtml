@@ -1,0 +1,12 @@
+@model SakilaApp.Models.Customer
+<div class="card shadow-sm mt-4 p-4">
+    <h2>Detalles de Customer</h2><hr />
+    <div class="row mt-4">
+        @foreach (var prop in typeof(SakilaApp.Models.Customer).GetProperties()) {
+            if (prop.PropertyType.IsPrimitive || prop.PropertyType == typeof(string) || prop.PropertyType == typeof(decimal) || prop.PropertyType == typeof(DateTime) || prop.PropertyType == typeof(bool)) {
+                <div class="col-md-6 mb-3"><strong>@prop.Name:</strong> <span>@prop.GetValue(Model)</span></div>
+            }
+        }
+    </div>
+    <div class="mt-4"><a asp-action="Edit" asp-route-id="@Model.CustomerId" class="btn btn-warning">Editar</a><a asp-action="Index" class="btn btn-secondary">Volver al listado</a></div>
+</div>
